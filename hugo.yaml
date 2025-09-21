@@ -8,10 +8,10 @@ params:
 
 menu:
   main:
-    - name: 2003 Website
+    - name: 2003 Website & Demo
       url: /old_site/
       weight: 10
-    - name: 2008-21 Drupal Website
+    - name: 2008-21 Website
       url: /post/
       weight: 20
     - name: Videos
