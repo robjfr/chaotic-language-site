@@ -58,12 +58,52 @@ nav h1 a {
     color: white;
     text-decoration: none;
     font-size: 1.5rem;
+    white-space: nowrap;
 }
 
 nav ul {
     display: flex;
     list-style: none;
     gap: 2rem;
+    flex-wrap: nowrap;
+}
+
+nav ul li {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Responsive menu adjustments */
+@media (max-width: 768px) {
+    nav ul {
+        gap: 1rem;
+        font-size: 0.9rem;
+    }
+
+    nav {
+        padding: 0 1rem;
+    }
+
+    nav h1 a {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 640px) {
+    nav ul {
+        gap: 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    nav h1 a {
+        font-size: 1.1rem;
+    }
 }
 
 nav a {

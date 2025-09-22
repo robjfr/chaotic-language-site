@@ -8,16 +8,20 @@
     {{ end }}
 </header>
 
+<section class="drupal-images">
+    <h2>Original Drupal Site Design</h2>
+    <p>The original site emphasized tag-based navigation and connections between ideas:</p>
+    <img src="/images/drupal.png" alt="Original Drupal Site Layout" style="max-width: 100%; margin: 1rem 0;">
+    <p>The tag system was central to the site's organization, reflecting the theoretical premise of multiple ways to organize complex information:</p>
+    <img src="/images/tagsDrupal.png" alt="Drupal Tag System" style="max-width: 100%; margin: 1rem 0;">
+</section>
+
 <section class="posts">
     {{ range .Pages }}
     <article class="post-summary">
         <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
         <time>{{ .Date.Format "January 2, 2006" }}</time>
-        {{ if .Params.summary }}
-        <p>{{ .Params.summary }}</p>
-        {{ else if .Summary }}
-        <p>{{ .Summary }}</p>
-        {{ end }}
+        <div>{{ .Content }}</div>
         {{ if .Params.tags }}
         <div class="tags">
             {{ range .Params.tags }}
