@@ -26,3 +26,7 @@ description: "Papers and research publications. Formal, and some less so formal.
 
 - [Essay response to question - Which fundamental principles of intelligence must be considered in the successful design of artificial intelligence?](https://robertjohnfreeman.substack.com/p/essay-response-to-question-which), March 31, 2023.
 
+## Patent
+
+- [Cross-product clustering in natural language processing systems](https://patents.google.com/patent/US7392174B2/en) - US Patent 7,392,174 B2, Filed 1996, Granted 2008.
+
