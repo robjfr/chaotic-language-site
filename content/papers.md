@@ -5,6 +5,10 @@ description: "Papers and research publications. Formal, and some less so formal.
 
 ## Papers
 
+- [Circle, sphere and context: Kuhn's counterpoint, a response to The Platonic Manifold (web essay)](/papers/circle-sphere-and-context-web-essay.html) - Robert John Freeman, 19 December 2026. Concise interactive web-essay version.
+
+- [Circle, sphere and context: Kuhn's counterpoint, a response to The Platonic Manifold (full document)](/papers/circle-sphere-and-context-full-document.html) - Robert John Freeman, 19 December 2026. Full document version with embedded figures.
+
 - [Parsing Using a Grammar of Word Association Vectors](https://dl.acm.org/doi/abs/10.1007/978-3-030-93758-4_10) - Robert John Freeman, Artificial General Intelligence: 14th International Conference, AGI 2021, Palo Alto, CA, USA, October 15–18, 2021, Proceedings, Pages 86-95. https://doi.org/10.1007/978-3-030-93758-4_10
 
 - [Parsing Using a Grammar of Word Association Vectors - 2014 preprint](/papers/Parsing_Using_a_Grammar_of_Word_Associat.pdf) - https://arxiv.org/abs/1403.2152

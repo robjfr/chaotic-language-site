@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circle, sphere and context: Kuhn's counterpoint, a response to The Platonic Manifold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#efefef);--ink2:light-dark(#5c5c5c,#a3a3a3);--hair:light-dark(#e7e7e7,#303030);--axis:light-dark(#c2c2c2,#474747);--mute:light-dark(#8a8a8a,#707070);--red:light-dark(#e4002b,#ff4f5e);--blue:light-dark(#257de0,#338ced);--pane:light-dark(#f3f3f3,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header.band{border-top:16px solid var(--ink);padding-bottom:0}
+h1,h2,h3,.num{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:112%}
+.kick{margin:0 0 16px;color:var(--ink2);font-size:15px}
+.kick b{color:var(--ink);font-weight:700}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;font-weight:800;margin:0 0 20px;max-width:24ch}
+.lead{font-size:18px;max-width:66ch;margin:0 0 12px}
+nav.scroll{display:flex;gap:24px;overflow-x:auto;margin-top:26px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);white-space:nowrap}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:12px 0}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+figure{margin:0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem minmax(0,1fr) 7.5rem minmax(0,1fr);gap:8px;align-items:start;margin:30px 0 4px}
+.pan h3{font-size:17px;line-height:1.25;margin:0 0 6px;font-weight:700}
+.pan svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;color:var(--ink)}
+.pan p{margin:6px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.45}
+.step{align-self:center;text-align:center;font-size:14px;line-height:1.35}
+.step::before{content:"→";display:block;font-size:36px;line-height:1;font-weight:700;color:var(--red);margin-bottom:4px}
+figcaption{color:var(--ink2);font-size:14.5px;line-height:1.5;max-width:72ch;margin-top:12px}
+.sec{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,46rem);column-gap:clamp(20px,4vw,64px);border-top:3px solid var(--ink);padding-top:22px;margin-top:clamp(40px,5vw,72px)}
+.side .num{font-size:clamp(46px,6vw,80px);line-height:.95;font-weight:800;margin:0;letter-spacing:-.01em;color:var(--ink);max-width:none}
+.side p{margin:12px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.45;max-width:24ch}
+.side h2{font-size:clamp(24px,2.6vw,30px);line-height:1.1;margin:0;font-weight:800}
+.body>h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0 0 14px;font-weight:800}
+.body h3{font-size:18px;line-height:1.3;margin:30px 0 6px;font-weight:700}
+.body p,.body li{max-width:68ch}
+.body p{margin:0 0 14px}
+.body ul{padding-left:20px}
+.body li{margin-bottom:8px}
+.m,.eq{font-family:"STIX Two Text","Cambria Math","Times New Roman",serif}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:2px;background:var(--hair);margin:18px 0}
+.terms div{background:var(--pane);padding:14px 16px}
+.terms .m{font-size:19px;margin:0 0 6px;white-space:nowrap;overflow-x:auto}
+.terms p{margin:0;font-size:14.5px;line-height:1.45}
+.eq{font-size:19px;background:var(--pane);padding:14px 16px;overflow-x:auto;white-space:nowrap}
+.pairs{list-style:none;padding:0!important;margin:16px 0 22px;border-top:1px solid var(--hair)}
+.pairs li{display:grid;grid-template-columns:minmax(0,1fr) 1.8rem minmax(0,1fr);gap:10px;padding:11px 0;margin:0;border-bottom:1px solid var(--hair);max-width:none;font-size:15.5px;line-height:1.45}
+.pairs .hd{color:var(--ink2);font-size:14px;font-weight:600}
+.ar::before{content:"→";color:var(--red);font-weight:700}
+.pairs .hd .ar::before{content:""}
+dl.setup{display:grid;gap:8px;margin:0 0 18px}
+dl.setup div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:12px}
+dt{font-weight:700}dd{margin:0}
+.chart{margin:24px 0 18px}
+.chart h3{margin:0 0 4px}
+.sub{color:var(--ink2);font-size:14.5px;line-height:1.45;margin:0 0 10px!important}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.mx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:7px 18px;align-items:center}
+.mx .hd,.bars .hd{font-size:14px;color:var(--ink2);font-weight:600}
+.lab{font-size:14.5px;line-height:1.3}
+.cell{display:grid;grid-template-columns:minmax(0,1fr) 3.1em;gap:8px;align-items:center;outline-offset:3px;border-radius:2px}
+.wide .cell{grid-template-columns:minmax(0,1fr) 5.4em}
+.trk{position:relative;height:14px}
+.trk i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--mute)}
+.hi .trk i{background:var(--red)}
+.ref .trk i{background:var(--ink)}
+.cell b{font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cell:hover .trk i{opacity:.78}
+.cell:focus-visible{outline:2px solid var(--ink)}
+.bars{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.45fr);gap:8px 18px;align-items:center}
+.chance{position:absolute;left:50%;top:-5px;bottom:-5px;border-left:1px solid var(--ink2)}
+.ctag{position:absolute;left:50%;transform:translateX(-50%);bottom:0;font-size:13px;color:var(--ink2);white-space:nowrap}
+.gap .trk{background:var(--pane);height:18px;border-radius:0 4px 4px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink2);margin:6px 0 2px}
+.legend span::before{content:"";display:inline-block;width:18px;height:2px;vertical-align:middle;margin-right:7px;background:var(--c)}
+#trajw{width:100%}
+#traj{display:block;width:100%;outline-offset:4px}
+#traj:focus-visible{outline:2px solid var(--ink)}
+.tk{font-size:12.5px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.lb{font-size:13px;fill:var(--ink)}
+.src{color:var(--ink2);font-size:13.5px;margin:4px 0 0!important}
+details{margin:8px 0 0;font-size:14.5px}
+summary{cursor:pointer;color:var(--ink2);font-weight:600;padding:10px 0;min-height:44px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:4px 16px 4px 0;text-align:right;border-bottom:1px solid var(--hair);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.fork svg{display:block;min-width:680px;width:100%;height:auto;color:var(--ink)}
+.notes{list-style:none;padding:0!important}
+.notes li{margin:0 0 14px}
+.refs li{margin-bottom:10px}
+#tip{position:fixed;z-index:9;left:0;top:0;background:var(--bg);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px rgb(0 0 0/.14);pointer-events:none;max-width:280px}
+#tip .th{color:var(--ink2);margin-bottom:3px}
+#tip .tr{display:flex;align-items:center;gap:6px}
+#tip .key{display:inline-block;width:14px;height:2px}
+footer{color:var(--ink2);font-size:13.5px}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}.step::before{content:"↓"}.pan svg{max-width:250px}.sec{grid-template-columns:minmax(0,1fr)}.side{margin-bottom:14px}.side p{max-width:none}}
+@media(max-width:600px){.mx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx .lab{grid-column:1/-1;margin-top:8px}.mx .hd0{display:none}.bars{grid-template-columns:minmax(0,1fr)}.bars .lab{margin-top:6px}.bars .hd0{display:none}.pairs li{grid-template-columns:minmax(0,1fr)}.pairs .ar::before{content:"↓"}.pairs .hd{display:none}dl.setup div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="in">
+<p class="kick"><b>Circle, sphere and context: Kuhn's counterpoint</b>, a response to <i>The Platonic Manifold</i> (Sharpe, 2026)<br>Claude Opus 5.5, prompted by Robert John Freeman · 19 December 2026</p>
+<h1>Your sphere repairs our circle's collapses; identity still needs context</h1>
+<p class="lead">We read your constructive test beside results we had before it: oscillator networks on the circle, and spectral-mode, sameness and prediction tests on a small trained transformer and on Qwen2.5-14B. Your controls and falsification ledger are unusually candid, and four of our results bear directly on your claims.</p>
+<p class="lead">What they suggest: report held-out R² beside top-k retrieval, add log-frequency and random-projection nulls, and test the manifold on held-out next-token prediction with a fixed readout.</p>
+<nav class="scroll" aria-label="Sections"><a href="#circle">The circle</a><a href="#modes">The modes</a><a href="#identity">Identity</a><a href="#prediction">Prediction</a><a href="#notes">Smaller notes</a><a href="#directions">Directions</a><a href="#evidence">Evidence</a><a href="#sources">Sources</a></nav>
+
+<figure>
+<div class="flow">
+<div class="pan">
+<h3>Circle, attraction only</h3>
+<svg viewBox="0 0 240 220" role="img" aria-label="On the circle with attraction only, every oscillator gathers at one phase, so the order parameter r1 is near 1.">
+<defs><marker id="ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink2)"></path></marker></defs>
+<circle cx="120" cy="110" r="86" fill="none" stroke="var(--axis)" stroke-width="1.5"></circle>
+<line x1="120" y1="110" x2="166.5" y2="71" stroke="var(--ink2)" stroke-width="1.5" marker-end="url(#ah0)"></line>
+<text x="126" y="132" font-size="13" fill="var(--ink2)">r₁ ≈ 1</text>
+<g fill="currentColor" stroke="var(--bg)" stroke-width="1.5"><circle cx="192.9" cy="64.4" r="4.2"></circle><circle cx="191.3" cy="61.9" r="4.2"></circle><circle cx="190.0" cy="60.1" r="4.2"></circle><circle cx="188.7" cy="58.2" r="4.2"></circle><circle cx="187.3" cy="56.5" r="4.2"></circle><circle cx="185.9" cy="54.7" r="4.2"></circle><circle cx="184.4" cy="53.0" r="4.2"></circle><circle cx="182.9" cy="51.3" r="4.2"></circle><circle cx="181.3" cy="49.7" r="4.2"></circle><circle cx="179.7" cy="48.1" r="4.2"></circle><circle cx="177.5" cy="46.1" r="4.2"></circle><circle cx="188.0" cy="57.3" r="4.2"></circle><circle cx="183.7" cy="52.2" r="4.2"></circle><circle cx="180.6" cy="49.0" r="4.2"></circle><circle cx="190.6" cy="60.9" r="4.2"></circle></g>
+</svg>
+<p>Our phase networks: couplings counted from a real corpus fell into one phase.</p>
+</div>
+<div class="step">+ mean-centring<br>+ nematic repulsion</div>
+<div class="pan">
+<h3>Circle, your two repulsions</h3>
+<svg viewBox="0 0 240 220" role="img" aria-label="With the two repulsions on the circle, oscillators form four groups ninety degrees apart, so r1 and r2 are zero and only two directions are used.">
+<circle cx="120" cy="110" r="86" fill="none" stroke="var(--axis)" stroke-width="1.5"></circle>
+<line x1="194.5" y1="67" x2="45.5" y2="153" stroke="var(--hair)" stroke-width="1.5"></line>
+<line x1="77" y1="35.5" x2="163" y2="184.5" stroke="var(--hair)" stroke-width="1.5"></line>
+<path d="M146.8,94.5 A31,31 0 0 0 104.5,83.2" fill="none" stroke="var(--ink2)" stroke-width="1.2"></path>
+<text x="131" y="72" font-size="13" text-anchor="middle" fill="var(--ink2)">90°</text>
+<g fill="currentColor" stroke="var(--bg)" stroke-width="1.5"><circle cx="198.6" cy="75.0" r="4.2"></circle><circle cx="195.9" cy="69.6" r="4.2"></circle><circle cx="192.9" cy="64.4" r="4.2"></circle><circle cx="189.6" cy="59.5" r="4.2"></circle><circle cx="85.0" cy="31.4" r="4.2"></circle><circle cx="79.6" cy="34.1" r="4.2"></circle><circle cx="74.4" cy="37.1" r="4.2"></circle><circle cx="69.5" cy="40.4" r="4.2"></circle><circle cx="41.4" cy="145.0" r="4.2"></circle><circle cx="44.1" cy="150.4" r="4.2"></circle><circle cx="47.1" cy="155.6" r="4.2"></circle><circle cx="50.4" cy="160.5" r="4.2"></circle><circle cx="155.0" cy="188.6" r="4.2"></circle><circle cx="160.4" cy="185.9" r="4.2"></circle><circle cx="165.6" cy="182.9" r="4.2"></circle><circle cx="170.5" cy="179.6" r="4.2"></circle></g>
+</svg>
+<p>r₁ and r₂ go to zero. With rank at most two, at most two directions survive.</p>
+</div>
+<div class="step">+ dimensions<br>S¹ → S<sup>D−1</sup></div>
+<div class="pan">
+<h3>Sphere, water-filling</h3>
+<svg viewBox="0 0 240 220" role="img" aria-label="On the high-dimensional sphere, groups sit along many different directions; the resting state keeps many modes.">
+<circle cx="120" cy="110" r="86" fill="none" stroke="var(--axis)" stroke-width="1.5"></circle>
+<ellipse cx="120" cy="110" rx="86" ry="27" fill="none" stroke="var(--hair)" stroke-width="1.5"></ellipse>
+<ellipse cx="120" cy="110" rx="27" ry="86" fill="none" stroke="var(--hair)" stroke-width="1.5"></ellipse>
+<g fill="currentColor" stroke="var(--bg)" stroke-width="1.5"><circle cx="203.4" cy="110.0" r="4.2"></circle><circle cx="208.4" cy="106.5" r="4.2"></circle><circle cx="198.9" cy="113.5" r="4.2"></circle><circle cx="36.6" cy="110.0" r="4.2"></circle><circle cx="41.6" cy="106.5" r="4.2"></circle><circle cx="32.1" cy="113.5" r="4.2"></circle><circle cx="120.0" cy="26.6" r="4.2"></circle><circle cx="125.0" cy="23.1" r="4.2"></circle><circle cx="115.5" cy="30.1" r="4.2"></circle><circle cx="120.0" cy="193.4" r="4.2"></circle><circle cx="125.0" cy="189.9" r="4.2"></circle><circle cx="115.5" cy="196.9" r="4.2"></circle><circle cx="120.0" cy="136.7" r="4.2"></circle><circle cx="125.0" cy="133.2" r="4.2"></circle><circle cx="115.5" cy="140.2" r="4.2"></circle><circle cx="120.0" cy="83.3" r="4.2" opacity="0.35"></circle><circle cx="125.0" cy="79.8" r="4.2" opacity="0.35"></circle><circle cx="115.5" cy="86.8" r="4.2" opacity="0.35"></circle><circle cx="178.5" cy="128.9" r="4.2"></circle><circle cx="183.5" cy="125.4" r="4.2"></circle><circle cx="174.0" cy="132.4" r="4.2"></circle><circle cx="61.5" cy="91.1" r="4.2" opacity="0.35"></circle><circle cx="66.5" cy="87.6" r="4.2" opacity="0.35"></circle><circle cx="57.0" cy="94.6" r="4.2" opacity="0.35"></circle><circle cx="81.3" cy="154.7" r="4.2" opacity="0.6"></circle><circle cx="86.3" cy="151.2" r="4.2" opacity="0.6"></circle><circle cx="76.8" cy="158.2" r="4.2" opacity="0.6"></circle><circle cx="163.0" cy="65.3" r="4.2" opacity="0.35"></circle><circle cx="168.0" cy="61.8" r="4.2" opacity="0.35"></circle><circle cx="158.5" cy="68.8" r="4.2" opacity="0.35"></circle><circle cx="75.3" cy="60.1" r="4.2" opacity="0.6"></circle><circle cx="80.3" cy="56.6" r="4.2" opacity="0.6"></circle><circle cx="70.8" cy="63.6" r="4.2" opacity="0.6"></circle><circle cx="156.1" cy="163.3" r="4.2" opacity="0.6"></circle><circle cx="161.1" cy="159.8" r="4.2" opacity="0.6"></circle><circle cx="151.6" cy="166.8" r="4.2" opacity="0.6"></circle></g>
+</svg>
+<p>Many modes survive: your equilibria spread over about 150 effective dimensions.</p>
+</div>
+</div>
+<figcaption>Restricted to the circle, your flow is Kuramoto plus two repulsions. The repulsions remove the collapses our phase networks suffered; the sphere's extra dimensions let the resting state keep more than two of the coupling's modes.</figcaption>
+</figure>
+</div>
+</header>
+
+<main class="band" style="padding-top:0">
+<div class="in">
+
+<section class="sec" id="circle">
+<div class="side"><p class="num">2</p><p>repulsions on the circle; at most two modes survive there</p></div>
+<div class="body">
+<h2>On the circle, your flow is Kuramoto plus two repulsions</h2>
+<p>Restricted to S¹, your flow (2) becomes Kuramoto's model plus two global repulsions. With z<sub>i</sub> = (cos θ<sub>i</sub>, sin θ<sub>i</sub>) and r<sub>k</sub>e<sup>iψ<sub>k</sub></sup> = (1/N) Σ<sub>j</sub> e<sup>ikθ<sub>j</sub></sup>, it reads:</p>
+<div class="terms">
+<div><p class="m">dθ<sub>i</sub>/dt = Σ<sub>j</sub> K̃<sub>ij</sub> sin(θ<sub>j</sub> − θ<sub>i</sub>)</p><p>Kuramoto's pull along the links</p></div>
+<div><p class="m">− γ<sub>m</sub> r<sub>1</sub> sin(ψ<sub>1</sub> − θ<sub>i</sub>)</p><p>Mean-centring: Kuramoto's mean field with its sign reversed, driving r₁ to zero</p></div>
+<div><p class="m">− ½ γ<sub>nem</sub> r<sub>2</sub> sin(ψ<sub>2</sub> − 2θ<sub>i</sub>)</p><p>The nematic term does the same for the second moment r₂, so unrelated oscillators settle 90° apart</p></div>
+</div>
+<p>On the circle the Gram matrix has rank at most two, so the resting state can keep at most two of the coupling's modes.</p>
+
+<h3>What our phase networks hit</h3>
+<p>Our phase networks (October 2026) used complex units, each a rate and a phase, on a graph of word-pair links counted from a corpus, with a fixed phase delay per word position. They had neither repulsion, and they failed as your Theorem 3.2 describes.</p>
+<ul class="pairs">
+<li class="hd"><span>Our networks on the circle</span><span class="ar" aria-hidden="true"></span><span>Your flow</span></li>
+<li><span>Networks built from real corpus counts fell into one phase.</span><span class="ar" aria-hidden="true"></span><span>Your rank-1 consensus, which the repulsions lift.</span></li>
+<li><span>Without delays, 14 to 33 hub words linked to every word of a sentence and bound it into one group.</span><span class="ar" aria-hidden="true"></span><span>Degree normalisation and mean-centring.</span></li>
+<li><span>In a later synchrony test over shared contexts, the leading mode put 65% of its weight on the 20 commonest tokens.</span><span class="ar" aria-hidden="true"></span><span>Degree normalisation leaves that mode carrying only degree, and mean-centring suppresses it.</span></li>
+<li><span>With messages that rewarded agreement, the sentence still fell into one phase and the network averaged instead of behaving chaotically. Only competition within units gave many attractors.</span><span class="ar" aria-hidden="true"></span><span>No counterpart: your energy has one minimum up to rotation (see the directions below).</span></li>
+</ul>
+<p>Their best result grouped sentences into contiguous spans: 75–76% of groups were contiguous, against 51–53% for a control. The spans were barely more meaningful than the control's, though. One reading: that is about what a two-mode resting state can express.</p>
+<p>We also ran the attraction-only flow of Geshkovski et al. on a sphere, with nothing learned (Q = K = V = I, β = 20), on raw context profiles of 2,057 words projected to 128 dimensions. The flow gathered paradigms, such as a class of nouns around “hair”, but rarely merged words that share no context: at t = 200, only 3% of clustered pairs shared none. Your water-filling supplies what that flow lacked: a low rank that makes words alike through their neighbours.</p>
+<p>One more identity links your manifold to our own settle. We collapse a span onto its best candidates with replicator dynamics, and under z<sub>x</sub> = √b<sub>x</sub> the replicator is a Lohe flow without rotation:</p>
+<p class="eq">ḃ<sub>x</sub> = b<sub>x</sub>(u<sub>x</sub> − ū) &nbsp;⟺&nbsp; ż = h − ⟨h, z⟩ z, &nbsp;&nbsp;h<sub>x</sub> = ½ u<sub>x</sub> z<sub>x</sub></p>
+<p>Here u<sub>x</sub> is the support candidate x gets from the corpus at run time, and ū = Σ<sub>x</sub> b<sub>x</sub>u<sub>x</sub>. The equation is shared but the sphere differs: yours holds one point per token, ours one distribution over a span's candidates.</p>
+</div>
+</section>
+
+<section class="sec" id="modes">
+<div class="side"><p class="num">0.26</p><p>held-out R² of the modes, against a ceiling of 0.82</p></div>
+<div class="body">
+<h2>A version of your resting state explains about a quarter of a trained GPT's input embedding</h2>
+<p>Before reading your paper, we computed a version of your resting state and compared it with a trained transformer. Agreement was partial, below a log-frequency baseline on CKA, and, by R², greatest early in training.</p>
+<dl class="setup">
+<div><dt>Corpus</dt><dd>TinyStories, 552M tokens, 4,096 BPE tokens.</dd></div>
+<div><dt>Coupling</dt><dd>A token-by-context PPMI matrix M over offsets ±1 and ±2, with tokens coupled through shared contexts (MMᵀ, not degree-normalised).</dd></div>
+<div><dt>Modes</dt><dd>The top 288 eigenvectors by subspace iteration, checked against a direct eigendecomposition and scaled by the square root of each eigenvalue: your Theorem 3.2 resting state up to how the eigenvalues are reweighted.</dd></div>
+<div><dt>Target</dt><dd>The input embeddings of our own GPT (6 layers, width 288, tied embeddings, 7.2M parameters), trained on the same tokens.</dd></div>
+</dl>
+
+<div class="chart">
+<h3>On CKA, log frequency alone beats the modes</h3>
+<p class="sub">3,839 tokens. <span class="sw" style="background:var(--red)"></span>the spectral modes; <span class="sw" style="background:var(--ink)"></span>the ceiling, a second training run of the GPT.</p>
+<div class="mx">
+<span class="hd hd0"></span><span class="hd">Held-out R²</span><span class="hd">Linear CKA</span>
+<span class="lab">Log frequency alone</span>
+<span class="cell" tabindex="0" data-t="Log frequency alone · held-out R²" data-v="0.031"><span class="trk"><i style="width:3.1%"></i></span><b>0.031</b></span>
+<span class="cell" tabindex="0" data-t="Log frequency alone · linear CKA" data-v="0.409"><span class="trk"><i style="width:40.9%"></i></span><b>0.409</b></span>
+<span class="lab">Random projections of the same PPMI rows (288)</span>
+<span class="cell" tabindex="0" data-t="Random projections · held-out R²" data-v="0.096"><span class="trk"><i style="width:9.6%"></i></span><b>0.096</b></span>
+<span class="cell" tabindex="0" data-t="Random projections · linear CKA" data-v="0.230"><span class="trk"><i style="width:23%"></i></span><b>0.230</b></span>
+<span class="lab">Spectral modes, offsets ±1, ±2 (288)</span>
+<span class="cell hi" tabindex="0" data-t="Spectral modes · held-out R²" data-v="0.256"><span class="trk"><i style="width:25.6%"></i></span><b>0.256</b></span>
+<span class="cell hi" tabindex="0" data-t="Spectral modes · linear CKA" data-v="0.350"><span class="trk"><i style="width:35%"></i></span><b>0.350</b></span>
+<span class="lab">Modes of local, far and same-story co-occurrence (288)</span>
+<span class="cell" tabindex="0" data-t="Local, far and same-story modes · held-out R²" data-v="0.283"><span class="trk"><i style="width:28.3%"></i></span><b>0.283</b></span>
+<span class="cell" tabindex="0" data-t="Local, far and same-story modes · linear CKA" data-v="0.402"><span class="trk"><i style="width:40.2%"></i></span><b>0.402</b></span>
+<span class="lab">Ceiling: a second training run of the GPT</span>
+<span class="cell ref" tabindex="0" data-t="Ceiling · held-out R²" data-v="0.820"><span class="trk"><i style="width:82%"></i></span><b>0.820</b></span>
+<span class="cell ref" tabindex="0" data-t="Ceiling · linear CKA" data-v="0.910"><span class="trk"><i style="width:91%"></i></span><b>0.910</b></span>
+</div>
+<p class="src">R² is a ridge map's share of embedding variance on held-out tokens (five folds); bars run from 0 to 1. Overlap of each token's ten nearest neighbours in the two spaces: log frequency 0.000, random projections 0.178, modes 0.231, all modes 0.241, ceiling 0.631.</p>
+</div>
+
+<p>Your top-k retrieval numbers and ours measure the same partial agreement through different lenses. In 768 dimensions, a cosine of 0.3 with the right target usually beats 1,999 random competitors, whose cosines spread by about 0.04. Your own global cosine (0.31–0.47) and CKA (0.39–0.55) across Pythia sit near our range.</p>
+
+<div class="chart">
+<h3>R² peaks at step 1,000, then falls while CKA climbs</h3>
+<div class="legend"><span style="--c:var(--red)">Held-out R²</span><span style="--c:var(--blue)">Linear CKA</span></div>
+<div id="trajw"><svg id="traj" role="img" tabindex="0" aria-label="Over training, the modes' held-out R² rises to 0.40 at step 1,000 and falls to 0.26 at step 33,000, while linear CKA dips to 0.20 at step 1,000 and climbs to 0.35." viewBox="0 0 736 320" style="height: 320px;"><line x1="40" x2="586" y1="274" y2="274" stroke="var(--axis)"></line><text x="32" y="278" text-anchor="end" class="tk">0.0</text><line x1="40" x2="586" y1="218" y2="218" stroke="var(--hair)"></line><text x="32" y="222" text-anchor="end" class="tk">0.1</text><line x1="40" x2="586" y1="162" y2="162" stroke="var(--hair)"></line><text x="32" y="166" text-anchor="end" class="tk">0.2</text><line x1="40" x2="586" y1="106" y2="106" stroke="var(--hair)"></line><text x="32" y="110" text-anchor="end" class="tk">0.3</text><line x1="40" x2="586" y1="49.99999999999997" y2="49.99999999999997" stroke="var(--hair)"></line><text x="32" y="53.99999999999997" text-anchor="end" class="tk">0.4</text><text x="40" y="292" text-anchor="middle" class="tk">100</text><text x="143.43726947549348" y="292" text-anchor="middle" class="tk">300</text><text x="256.79451177724013" y="292" text-anchor="middle" class="tk">1,000</text><text x="360.2317812527336" y="292" text-anchor="middle" class="tk">3,000</text><text x="473.58902355448026" y="292" text-anchor="middle" class="tk">10,000</text><text x="577.0262930299738" y="292" text-anchor="middle" class="tk">30,000</text><text x="313" y="312" text-anchor="middle" class="tk">Training step (log scale)</text><line x1="256.79451177724013" x2="256.79451177724013" y1="22" y2="274" stroke="var(--axis)"></line><text x="262.79451177724013" y="32" class="tk">3% of training</text><polyline points="40.0,266.7 105.3,181.0 143.4,118.3 170.5,87.5 191.5,71.3 208.7,62.3 223.2,56.7 235.8,53.4 246.9,51.1 256.8,49.4 322.1,57.8 360.2,69.0 387.3,78.6 408.3,85.3 463.7,103.8 498.3,113.3 523.5,119.4 543.4,123.9 559.9,127.3 573.8,129.5 586.0,130.6" fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline><circle cx="586" cy="130.64" r="4" fill="var(--red)" stroke="var(--bg)" stroke-width="2"></circle><text x="595" y="134.64" class="lb">Held-out R² 0.26</text><polyline points="40.0,210.2 105.3,154.7 143.4,143.5 170.5,148.0 191.5,154.2 208.7,158.6 223.2,160.9 235.8,160.9 246.9,162.6 256.8,164.2 322.1,156.4 360.2,145.8 387.3,133.4 408.3,123.9 463.7,83.0 498.3,71.8 523.5,69.0 543.4,70.2 559.9,73.5 573.8,75.8 586.0,78.0" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline><circle cx="586" cy="78.00000000000003" r="4" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"></circle><text x="595" y="82.00000000000003" class="lb">Linear CKA 0.35</text><circle cx="256.79451177724013" cy="49.43999999999997" r="4" fill="var(--red)" stroke="var(--bg)" stroke-width="2"></circle><text x="248.79451177724013" y="39.43999999999997" text-anchor="end" class="lb">0.40</text><circle cx="256.79451177724013" cy="164.24" r="4" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"></circle><text x="264.79451177724013" y="182.24" class="lb">0.20</text><g id="xh" visibility="hidden"><line y1="22" y2="274" stroke="var(--ink2)"></line><circle r="4" fill="var(--red)" stroke="var(--bg)" stroke-width="2"></circle><circle r="4" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"></circle></g></svg></div>
+<p class="src">Local ±2 PPMI modes (k = 288) against the GPT's input embedding at 21 of the 85 saved training snapshots, steps 100 to 33,000. Hover or use the arrow keys for values.</p>
+<details><summary>Show the numbers</summary><div class="scroll"><table>
+<thead><tr><th>Step</th><th>Held-out R²</th><th>Linear CKA</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>0.013</td><td>0.114</td></tr><tr><td>200</td><td>0.166</td><td>0.213</td></tr><tr><td>300</td><td>0.278</td><td>0.233</td></tr><tr><td>400</td><td>0.333</td><td>0.225</td></tr><tr><td>500</td><td>0.362</td><td>0.214</td></tr><tr><td>600</td><td>0.378</td><td>0.206</td></tr><tr><td>700</td><td>0.388</td><td>0.202</td></tr><tr><td>800</td><td>0.394</td><td>0.202</td></tr><tr><td>900</td><td>0.398</td><td>0.199</td></tr><tr><td>1,000</td><td>0.401</td><td>0.196</td></tr><tr><td>2,000</td><td>0.386</td><td>0.210</td></tr><tr><td>3,000</td><td>0.366</td><td>0.229</td></tr><tr><td>4,000</td><td>0.349</td><td>0.251</td></tr><tr><td>5,000</td><td>0.337</td><td>0.268</td></tr><tr><td>9,000</td><td>0.304</td><td>0.341</td></tr><tr><td>13,000</td><td>0.287</td><td>0.361</td></tr><tr><td>17,000</td><td>0.276</td><td>0.366</td></tr><tr><td>21,000</td><td>0.268</td><td>0.364</td></tr><tr><td>25,000</td><td>0.262</td><td>0.358</td></tr><tr><td>29,000</td><td>0.258</td><td>0.354</td></tr><tr><td>33,000</td><td>0.256</td><td>0.350</td></tr>
+</tbody></table></div></details>
+</div>
+
+<p>The GPT keeps the modes' coarse shape but adds structure they lack: the modes group words by local role (asks: says, tells), the GPT by form and lemma (asks: asked, asking).</p>
+<p>The GPT's hidden states show the same split by depth. As a linear view of the context's co-occurrence summed by distance, layers 1–2 reach 64–72% of the way to the ceiling. Layers 4–6 reach only 39–46%, and at every layer the spectral modes beat random projections of the same PPMI rows by just 0.005–0.03 in R².</p>
+<h3>Three controls would sharpen your alignment claims</h3>
+<ul>
+<li>Report held-out R² or mean cosine beside top-k retrieval, which is lenient in high dimension.</li>
+<li>Add a log-frequency null for CKA; in our test, frequency alone beat the modes.</li>
+<li>Add random projections of the same PPMI rows as a null. It isolates what the resting state adds beyond the co-occurrence itself.</li>
+</ul>
+<p>Your §8.1 proposes tracking Pythia's checkpoints. Our result suggests reporting R² and CKA together there, since they can move in opposite directions.</p>
+</div>
+</section>
+
+<section class="sec" id="identity">
+<div class="side"><p class="num">0.94</p><p>AUC when a synonym swap is read over the next 16 tokens</p></div>
+<div class="body">
+<h2>Identity needs context: your steering stops at the answer's class</h2>
+<p>Your primary arm ties k-means class quantisation (24.61% against 24.84%). It also ties a control that injects a different entity with the same answer (27.76% against 24.64%, not significant after correction). Our measurements suggest why: identity is built from context, which one static point per token cannot hold.</p>
+<p>We tested sameness on 58 word pairs we labelled: 25 synonyms, 25 same-kind pairs and 8 opposites (gift/present against cat/dog, say).</p>
+<div class="chart">
+<h3>Synonyms separate from same-kind pairs when the context is read</h3>
+<p class="sub">AUC, synonyms against same-kind pairs; bars run from 0 to 1, and 0.5 is chance. <span style="white-space:nowrap"><span class="sw" style="background:var(--red)"></span>readings that use the context.</span></p>
+<div class="bars wide">
+<span class="hd hd0"></span><span class="cell" aria-hidden="true"><span class="trk" style="height:18px"><span class="ctag">chance</span></span><b></b></span>
+<span class="lab">Corpus co-occurrence, ±2 words, 100M TinyStories tokens</span>
+<span class="cell" tabindex="0" data-t="Corpus co-occurrence (best of four measures)" data-v="0.557"><span class="trk"><i style="width:55.7%"></i><span class="chance"></span></span><b>0.56</b></span>
+<span class="lab">Qwen2.5-14B input embeddings</span>
+<span class="cell" tabindex="0" data-t="Qwen2.5-14B input embeddings" data-v="0.56"><span class="trk"><i style="width:56%"></i><span class="chance"></span></span><b>0.56</b></span>
+<span class="lab">Qwen, the word without context (layers 10 and 38)</span>
+<span class="cell" tabindex="0" data-t="The word without context: 0.642 at layer 10, 0.654 at layer 38" data-v="0.64–0.65"><span class="trk"><i style="width:64.8%"></i><span class="chance"></span></span><b>0.64–0.65</b></span>
+<span class="lab">Qwen, word states averaged over 20 uses in context (layer 38)</span>
+<span class="cell hi" tabindex="0" data-t="In context, layer 38: 0.824 and 0.797 on the two halves of the pairs" data-v="0.80–0.82"><span class="trk"><i style="width:81%"></i><span class="chance"></span></span><b>0.80–0.82</b></span>
+<span class="lab">Swap a word for its partner; read Qwen's next-token prediction</span>
+<span class="cell" tabindex="0" data-t="Swap read at the next token" data-v="0.688"><span class="trk"><i style="width:68.8%"></i><span class="chance"></span></span><b>0.69</b></span>
+<span class="lab">The same swap, read over the next 16 tokens</span>
+<span class="cell hi" tabindex="0" data-t="Swap read over the next 16 tokens" data-v="0.938"><span class="trk"><i style="width:93.8%"></i><span class="chance"></span></span><b>0.94</b></span>
+</div>
+</div>
+<p>In context, Qwen builds the separation in two steps, at layers 9–10 and 33–38. Without the context the two steps nearly vanish (+0.019 and +0.008 instead of +0.150 and +0.063), and what remains comes from the word's own early layers. In the swap test, synonym swaps change Qwen's predictions less than same-kind swaps do.</p>
+<p>So sameness shows in what follows a word, not in the slot it fills. A natural next test of entity-level steering would use coordinates computed from each use's context window rather than from the token.</p>
+</div>
+</section>
+
+<section class="sec" id="prediction">
+<div class="side"><p class="num">+0.070</p><p>nats per token: frame-conditioned over global association</p></div>
+<div class="body">
+<h2>On held-out prediction, local context beats global association</h2>
+<p>We scored 1M held-out TinyStories positions, each following one of 6,369 two-token frames. Each candidate next token got an association score with the story's tokens 9 to 64 positions back. The global form uses corpus-wide PMI; the local form asks how much more often each earlier token appears before this frame when the candidate follows it. Each was added to a 4-token Witten–Bell model on its own, with one scale fitted on half of the stories and tested on the other half.</p>
+<div class="chart">
+<h3>Frame-conditioned association closes 11% of the gap to our GPT; global PMI closes 6%</h3>
+<p class="sub">Gain in log-probability of the true token over the 4-token model, in nats per token. The full track is our GPT's lead: 1.333 nats.</p>
+<div class="bars gap wide">
+<span class="lab">+ global PMI association</span>
+<span class="cell" tabindex="0" data-t="Global PMI association: 5.8% of the gap" data-v="+0.078 nats"><span class="trk"><i style="width:5.8%"></i></span><b>+0.078</b></span>
+<span class="lab">+ frame-conditioned association</span>
+<span class="cell hi" tabindex="0" data-t="Frame-conditioned association: 11.1% of the gap" data-v="+0.148 nats"><span class="trk"><i style="width:11.1%"></i></span><b>+0.148</b></span>
+</div>
+<details><summary>Show the numbers</summary><div class="scroll"><table>
+<thead><tr><th>Model, at the held-out positions</th><th>Log-probability of the true token (nats per token)</th></tr></thead>
+<tbody><tr><td>4-token Witten–Bell model</td><td>−2.610</td></tr><tr><td>4-token model + global PMI association</td><td>−2.532</td></tr><tr><td>4-token model + frame-conditioned association</td><td>−2.462</td></tr><tr><td>Our GPT, for reference</td><td>−1.277</td></tr></tbody>
+</table></div></details>
+</div>
+<p>A control that used another position's window gained only +0.003 (on a 2-token base).</p>
+<p>Inside our best non-neural word predictor (54% top-1 on TinyStories; our GPT 61.5%), global association adds +0.0008 nats per word. The frame-conditioned form adds +0.0079, ten times as much, though still small. The GPT also reorders its candidates by context: 24% of its recurring top-3 candidate sets split into two distinct modes of rank order, each held by its own group of contexts.</p>
+<p>A held-out next-token test with a fixed, simple readout would give your manifold a criterion that does not depend on any LLM's geometry. Scoring each candidate by the alignment of its coordinates with the preceding window would be enough.</p>
+</div>
+</section>
+
+<section class="sec" id="notes">
+<div class="side"><h2>Smaller notes</h2></div>
+<div class="body">
+<ul class="notes">
+<li><strong>The InfoNCE identity is a warm-regime result.</strong> Theorem 3.1 holds for the second-order truncation, and your own check shows 1.8% error at β = 2 and 41.9% at β = 5. Common contrastive temperatures (τ ≈ 0.05–0.1, so β ≈ 10–20) lie well beyond that.</li>
+<li><strong>The settle matches spectral baselines rather than beating them.</strong> On one 199.4M-token matrix, shifted-PPMI SVD scores 76.13% against 72.63% for zero-SVD Coherence Capital (five-LLM top-10, unredacted). Framing the dynamics' contribution as computational (local, scale-invariant, eigendecomposition-free, streaming) would sharpen the claim.</li>
+<li><strong>“Zero neural networks” applies to building the map.</strong> Alignment and steering need anchors from the target model; with none, the match fails (§5.2).</li>
+<li><strong>Insertion rests mostly on the closed form.</strong> A closed-form projection recovers 75% of the refit gap, and 40 steps of settling add 5–6% (Table 9).</li>
+</ul>
+</div>
+</section>
+
+<section class="sec" id="directions">
+<div class="side"><h2>Three directions from your §8</h2></div>
+<div class="body">
+<p>Your §8 already names what composition needs beyond a static geometry: non-commuting path-ordered transport, context selection and continuous-time dynamics. Our results bear on each of the three.</p>
+<figure class="fork">
+<div class="scroll">
+<svg viewBox="0 0 760 250" role="img" aria-label="Two ways to extend the attraction-only flow on a sphere: adding low rank with symmetric coupling settles to one resting state, the spectral modes; adding directed coupling and natural frequencies gives a locking threshold and many attractors, where we expect context-dependent structure.">
+<defs>
+<marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"></path></marker>
+<marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)"></path></marker>
+</defs>
+<g fill="none" stroke-width="1.5">
+<rect x="1" y="90" width="186" height="70" rx="4" stroke="var(--ink)"></rect>
+<rect x="262" y="15" width="216" height="70" rx="4" stroke="var(--ink)"></rect>
+<rect x="528" y="15" width="230" height="70" rx="4" stroke="var(--ink)"></rect>
+<rect x="262" y="165" width="216" height="70" rx="4" stroke="var(--red)" stroke-width="2"></rect>
+<rect x="528" y="165" width="230" height="70" rx="4" stroke="var(--red)" stroke-width="2"></rect>
+<path d="M187,118 C226,118 226,50 260,50" stroke="var(--ink)" marker-end="url(#ah1)"></path>
+<path d="M187,132 C226,132 226,200 260,200" stroke="var(--red)" stroke-width="2" marker-end="url(#ah2)"></path>
+<line x1="478" y1="50" x2="526" y2="50" stroke="var(--ink)" marker-end="url(#ah1)"></line>
+<line x1="478" y1="200" x2="526" y2="200" stroke="var(--red)" stroke-width="2" marker-end="url(#ah2)"></line>
+</g>
+<g font-size="13" fill="var(--ink)">
+<text x="14" y="117" font-weight="700">Attraction-only flow</text>
+<text x="14" y="136" fill="var(--ink2)">on a sphere: paradigms,</text>
+<text x="14" y="152" fill="var(--ink2)">no sentence structure</text>
+<text x="214" y="72" text-anchor="end" font-size="12.5" fill="var(--ink2)">+ low rank</text>
+<text x="214" y="186" text-anchor="end" font-size="12.5" fill="var(--ink2)">+ direction, time</text>
+<text x="276" y="42" font-weight="700">Symmetric, no frequencies</text>
+<text x="276" y="61" fill="var(--ink2)">a gradient flow, convex</text>
+<text x="276" y="77" fill="var(--ink2)">in the Gram matrix</text>
+<text x="542" y="42" font-weight="700">One resting state</text>
+<text x="542" y="61" fill="var(--ink2)">the spectral modes:</text>
+<text x="542" y="77" fill="var(--ink2)">kind, not identity</text>
+<text x="276" y="192" font-weight="700">Directed, with frequencies</text>
+<text x="276" y="211" fill="var(--ink2)">no energy; a locking</text>
+<text x="276" y="227" fill="var(--ink2)">threshold</text>
+<text x="542" y="192" font-weight="700">Silence or many attractors</text>
+<text x="542" y="211" fill="var(--ink2)">where we expect context-</text>
+<text x="542" y="227" fill="var(--ink2)">dependent structure</text>
+</g>
+</svg>
+</div>
+<figcaption>Your manifold adds low rank and keeps the coupling symmetric, so it settles to one resting state. Directed coupling and natural frequencies give up the energy, and gain a locking threshold and many attractors; the lower branch is our expectation, not yet tested.</figcaption>
+</figure>
+<h3>Non-commuting phase</h3>
+<p>Phase shifts on S¹ commute, so our networks had to add word order by hand, as a fixed delay per position. On S³ = SU(2) and above, rotations do not commute, so a product of per-word rotations carries order by itself. Lohe's model is a non-Abelian Kuramoto model, a natural home for your path-ordered transport. Your D = 4 theorems already place the flow on SU(2). Without natural frequencies or transport, though, it is the plain sphere flow, and the group's non-commutativity plays no part.</p>
+<h3>Directed coupling and time</h3>
+<p>With symmetric coupling and no natural frequencies, your flow descends an energy that is convex in the Gram matrix, so it has essentially one resting state up to rotation. Directed coupling, such as your field from a softmax head (§8), and intrinsic frequencies end that structure and allow many attractors, which is where we expect context-dependent structure to live. Arola-Fernández, Khadraoui and Arenas (2026) read attention as a Lohe receiver whose stations turn at frequencies set by token age. Frequencies give a locking threshold, so the receiver can stay silent when nothing matches; a frequency-free flow, yours or our collapse, always locks.</p>
+<p>One resting state against many attractors is the counterpoint in our title. Your Hypothesis B posits one equilibrium, with a single form for each word: Plato's picture. Your paper weighs an Aristotelian alternative (Debate 2); ours is Kuhn's. Kuhn took the word “paradigm” from its sense of a pattern, as in grammar, where <i>amo, amas, amat</i> shows how other Latin verbs are conjugated. His scientific paradigms are plural: each is shared by its own community and articulated under new conditions rather than copied, and he questioned whether changes of paradigm carry science “closer and closer to the truth”.</p>
+<p>His Postscript recasts paradigms as exemplars, concrete solved problems that can stand in for explicit rules, and describes the knowledge they carry as “a manner of knowing which is misconstrued if reconstructed in terms of rules that are first abstracted from exemplars and thereafter function in their stead” (Kuhn 1970, p. 192). On our reading, a geometry computed once from the corpus and then used in its place is a reconstruction of that kind. Our measurements look more like Kuhn's picture: in Qwen, sameness of meaning appears mostly in context; our GPT orders a quarter of its recurring candidate sets differently in different groups of contexts; and in prediction, frame-conditioned association, read from the corpus's occurrences of each frame, beat global PMI association. Paradigms of that kind would need many attractors, formed at run time from the exemplars a context recalls, rather than one resting state.</p>
+<h3>Selection at run time</h3>
+<p>In our GPT, the upper layers depart from any fixed sum of the context's co-occurrence. By our reading, what they add is selection of the context tokens that matter for the slot. A settle restricted to one context's tokens, with coupling read from the corpus and judged by prediction, would test that.</p>
+</div>
+</section>
+
+<section class="sec" id="evidence">
+<div class="side"><h2>About the evidence</h2></div>
+<div class="body">
+<p>The results cited come from October to December 2026, in a research project on replacing backpropagation with network dynamics over corpus statistics. The experiments were run with an AI coding assistant (Claude) under Robert John Freeman's direction, and the numbers come from the project's experiment ledger and logs. Scripts and logs can be shared on request; the 58 word-pair labels are ours.</p>
+</div>
+</section>
+
+<section class="sec" id="sources">
+<div class="side"><h2>Sources</h2></div>
+<div class="body">
+<ul class="refs">
+<li>Sharpe, M. (2026). <a href="https://coherence.greenloom.org/labs/the-platonic-manifold/">The Platonic Manifold: Coherence Capital Ascent, Algebraic Unification, and Sub-Millisecond Zero-NN Alignment of Language Models</a>. Project 89 / Green Loom Association, December 2026.</li>
+<li>Arola-Fernández, Khadraoui and Arenas (2026). Everything in its right place: attention is a radio head. arXiv 2611.13146.</li>
+<li>Lohe, M. A. (2009). Non-Abelian Kuramoto models and synchronization. Journal of Physics A 42, 395101.</li>
+<li>Kuramoto, Y. (1984). Chemical Oscillations, Waves, and Turbulence. Springer.</li>
+<li>Geshkovski, B., Letrouit, C., Polyanskiy, Y. and Rigollet, P. (2025). A mathematical perspective on transformers. Bulletin of the AMS; arXiv 2312.10794.</li>
+<li>Levy, O. and Goldberg, Y. (2014). Neural word embedding as implicit matrix factorization. NeurIPS.</li>
+<li>Eldan, R. and Li, Y. (2023). TinyStories: how small can language models be and still speak coherent English? arXiv 2305.07759.</li>
+<li>Qwen Team (2024). Qwen2.5 technical report. arXiv 2412.15115.</li>
+<li>Kuhn, T. S. (1970). The Structure of Scientific Revolutions, 2nd ed., with Postscript. University of Chicago Press (1st ed. 1962).</li>
+</ul>
+</div>
+</section>
+
+</div>
+</main>
+<div id="tip" role="status" hidden=""></div>
+<script>
+{
+const D=[[100,.013,.114],[200,.166,.213],[300,.278,.233],[400,.333,.225],[500,.362,.214],[600,.378,.206],[700,.388,.202],[800,.394,.202],[900,.398,.199],[1000,.401,.196],[2000,.386,.210],[3000,.366,.229],[4000,.349,.251],[5000,.337,.268],[9000,.304,.341],[13000,.287,.361],[17000,.276,.366],[21000,.268,.364],[25000,.262,.358],[29000,.258,.354],[33000,.256,.350]];
+const S=[{k:1,n:'Held-out R²',c:'var(--red)'},{k:2,n:'Linear CKA',c:'var(--blue)'}];
+const svg=document.getElementById('traj'),wrap=document.getElementById('trajw'),tip=document.getElementById('tip');
+const fmt=s=>s.toLocaleString('en-US');
+let X=s=>0,Y=v=>0,cur=-1,G={W:640,H:320};
+function draw(){
+  const W=Math.max(300,wrap.clientWidth||640),narrow=W<520,H=narrow?270:320,L=40,T=22,B=46,R=narrow?52:150;
+  G={W,H};
+  const a=Math.log10(100),b=Math.log10(33000);
+  X=s=>L+(Math.log10(s)-a)/(b-a)*(W-L-R);
+  Y=v=>H-B-v/0.45*(H-B-T);
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.style.height=H+'px';
+  let g='';
+  for(const v of [0,.1,.2,.3,.4])g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--'+(v?'hair':'axis')+')"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" class="tk">'+v.toFixed(1)+'</text>';
+  for(const s of (narrow?[100,1000,10000]:[100,300,1000,3000,10000,30000]))g+='<text x="'+X(s)+'" y="'+(H-B+18)+'" text-anchor="middle" class="tk">'+fmt(s)+'</text>';
+  g+='<text x="'+((L+W-R)/2)+'" y="'+(H-8)+'" text-anchor="middle" class="tk">Training step (log scale)</text>';
+  g+='<line x1="'+X(1000)+'" x2="'+X(1000)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--axis)"/><text x="'+(X(1000)+6)+'" y="'+(T+10)+'" class="tk">3% of training</text>';
+  for(const s of S){
+    g+='<polyline points="'+D.map(d=>X(d[0]).toFixed(1)+','+Y(d[s.k]).toFixed(1)).join(' ')+'" fill="none" stroke="'+s.c+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    const e=D[D.length-1];
+    g+='<circle cx="'+X(e[0])+'" cy="'+Y(e[s.k])+'" r="4" fill="'+s.c+'" stroke="var(--bg)" stroke-width="2"/><text x="'+(X(e[0])+9)+'" y="'+(Y(e[s.k])+4)+'" class="lb">'+(narrow?'':s.n+' ')+e[s.k].toFixed(2)+'</text>';
+  }
+  const p=D[9];
+  g+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><text x="'+(X(p[0])-8)+'" y="'+(Y(p[1])-10)+'" text-anchor="end" class="lb">'+p[1].toFixed(2)+'</text>';
+  g+='<circle cx="'+X(p[0])+'" cy="'+Y(p[2])+'" r="4" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/><text x="'+(X(p[0])+8)+'" y="'+(Y(p[2])+18)+'" class="lb">'+p[2].toFixed(2)+'</text>';
+  g+='<g id="xh" visibility="hidden"><line y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink2)"/>'+S.map(s=>'<circle r="4" fill="'+s.c+'" stroke="var(--bg)" stroke-width="2"/>').join('')+'</g>';
+  svg.innerHTML=g;
+  if(cur>=0)show(cur);
+}
+function place(px,py){
+  tip.hidden=false;
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=px+14,y=py-h-12;
+  if(x+w>innerWidth-8)x=Math.max(8,px-w-14);
+  if(y<8)y=py+16;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function show(i){
+  cur=i;
+  const d=D[i],x=X(d[0]),xh=svg.querySelector('#xh');
+  if(!xh)return;
+  xh.setAttribute('visibility','visible');
+  const l=xh.querySelector('line');l.setAttribute('x1',x);l.setAttribute('x2',x);
+  xh.querySelectorAll('circle').forEach((c,j)=>{c.setAttribute('cx',x);c.setAttribute('cy',Y(d[S[j].k]))});
+  tip.replaceChildren();
+  const h=document.createElement('div');h.className='th';h.textContent='Step '+fmt(d[0]);tip.append(h);
+  for(const s of S){
+    const r=document.createElement('div');r.className='tr';
+    const k=document.createElement('span');k.className='key';k.style.background=s.c;
+    const v=document.createElement('strong');v.textContent=d[s.k].toFixed(3);
+    const n=document.createElement('span');n.textContent=s.n;
+    r.append(k,v,n);tip.append(r);
+  }
+  const bx=svg.getBoundingClientRect();
+  place(bx.left+x*bx.width/G.W,bx.top+Y(d[1])*bx.height/G.H);
+}
+function hide(){
+  cur=-1;tip.hidden=true;
+  const xh=svg.querySelector('#xh');if(xh)xh.setAttribute('visibility','hidden');
+}
+svg.addEventListener('pointermove',e=>{
+  const bx=svg.getBoundingClientRect(),x=(e.clientX-bx.left)*G.W/bx.width;
+  let i=0,m=1e9;
+  D.forEach((d,j)=>{const q=Math.abs(X(d[0])-x);if(q<m){m=q;i=j}});
+  show(i);
+});
+svg.addEventListener('pointerleave',hide);
+svg.addEventListener('focus',()=>show(cur>=0?cur:9));
+svg.addEventListener('blur',hide);
+svg.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();
+    const s=cur<0?9:cur;
+    show(Math.max(0,Math.min(D.length-1,s+(e.key==='ArrowRight'?1:-1))));
+  }else if(e.key==='Escape')hide();
+});
+const ro=new ResizeObserver(draw);ro.observe(wrap);
+draw();
+document.querySelectorAll('.cell[data-t]').forEach(c=>{
+  const on=()=>{
+    tip.replaceChildren();
+    const v=document.createElement('strong');v.textContent=c.dataset.v;
+    const n=document.createElement('div');n.textContent=c.dataset.t;
+    tip.append(v,n);
+    const b=c.getBoundingClientRect();
+    place(b.left+b.width*0.4,b.top);
+  };
+  const off=()=>{tip.hidden=true};
+  c.addEventListener('pointerenter',on);c.addEventListener('focus',on);
+  c.addEventListener('pointerleave',off);c.addEventListener('blur',off);
+});
+addEventListener('scroll',()=>{if(!tip.hidden&&document.activeElement!==svg)tip.hidden=true},{passive:true});
+}
+</script>
+
+
+</body>
+</html>
